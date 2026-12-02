@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRIMO WIKI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE reference work: an encyclopedia of the game's machines, materials and worlds
+   IDEA a game wiki: every name is a link, every thing has its own article with an infobox
+   PICTURE the article itself: infobox, recipe tables and the drawn production tree
+   COLOUR the in-game UI browns (GUI.png panels #3f301e #735a3e #876b4b #957653 #bda589) on parchment, amber links
+   TYPE IBM Plex Sans KR 700 titles, 400 text, system CJK fallbacks
+   LAYOUT top bar with search and language, side index, article column */
+:root{color-scheme:light dark;--bg:light-dark(#f4eee4,#1c1712);--ink:light-dark(#2a2118,#ece4d8);--mute:light-dark(#6b5d4c,#b3a48f);--line:light-dark(#dccfbb,#3a3026);--soft:light-dark(#ebe2d3,#251e17);--card:light-dark(#fbf8f3,#221b15);--bar:#4d3b26;--bar2:#3f301e;--panel:#735a3e;--panel2:#876b4b;--tan:#957653;--light:#bda589;--link:light-dark(#8a4f12,#e8b86a);--sel:light-dark(#735a3e,#a38b6d);--acc:#d9822b;--item:#2e9e4f;--liq:#2f6fd6;--steam:#8f99a3;--gas:#d4a000;--pow:#e8701a;--sig:#c2185b;--raw:light-dark(#3f7a3a,#8fd48f);--mach:light-dark(#7a4a12,#e0b070);--pre:light-dark(#2f6fd6,#7fb0ff);--post:light-dark(#3f7a3a,#8fd48f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:3px solid var(--bar2);color:#f3ead9;padding:10px max(3vw,14px);display:flex;gap:14px;align-items:center}
+.brand{color:#f3ead9;font-weight:700;font-size:20px;letter-spacing:.06em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:var(--light)}
+.sbox{position:relative;flex:1 1 auto;max-width:620px}
+.sbox input{width:100%;height:44px;border:2px solid var(--bar2);border-radius:6px;padding:0 14px;background:light-dark(#fbf8f3,#2a221a)}
+.sr{position:absolute;left:0;right:0;top:48px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-height:70vh;overflow:auto;padding:4px 0}
+.sr a{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;color:var(--ink)}
+.sr a small{color:var(--mute);white-space:nowrap}
+.sr a:hover,.sr a.on{background:var(--soft);text-decoration:none}
+.sr p{margin:0;padding:10px 14px;color:var(--mute)}
+.langs{margin-left:auto;display:flex;align-items:center;gap:6px}
+.langs select{height:44px;border:2px solid var(--bar2);border-radius:6px;background:var(--panel);color:#f3ead9;padding:0 10px;cursor:pointer}
+.menu{display:none;background:var(--panel);border:2px solid var(--bar2);color:#f3ead9;border-radius:6px;height:44px;padding:0 12px;cursor:pointer}
+.lay{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.side{position:sticky;top:67px;align-self:start;max-height:calc(100vh - 67px);overflow:auto;padding:18px 14px 30px max(2vw,14px);border-right:1px solid var(--line);font-size:15px}
+.side h4{margin:16px 0 4px;font-size:13px;color:var(--mute);font-weight:500}
+.side h4:first-child{margin-top:0}
+.side a{display:flex;justify-content:space-between;gap:6px;padding:3px 7px;border-radius:5px;color:var(--ink)}
+.side a span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.side a:hover{background:var(--soft);text-decoration:none}
+.side a.cur{background:var(--panel);color:#f3ead9}
+.side a.cur span{color:inherit;opacity:.75}
+main{padding:22px max(3vw,16px) 60px;min-height:80vh}
+main.wide{padding:12px 14px 10px;min-height:0}
+h1{font-size:clamp(30px,3.6vw,40px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+h2{font-size:21px;line-height:1.25;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.ib{float:right;width:320px;margin:0 0 18px 24px;border:2px solid var(--bar2);border-radius:6px;background:var(--card);font-size:15px;overflow:hidden}
+.ib h3{margin:0;padding:10px 14px;background:var(--panel);border-bottom:2px solid var(--bar2);color:#f3ead9;font-size:17px}
+.ib table{width:100%;border-collapse:collapse}
+.ib th{width:92px;text-align:left;vertical-align:top;color:var(--mute);font-weight:500;padding:7px 10px 7px 14px;border-top:1px solid var(--line)}
+.ib td{padding:7px 14px 7px 0;border-top:1px solid var(--line)}
+.clear{clear:both}
+.scroll{overflow-x:auto}
+table.wt{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px;background:var(--card)}
+.wt th{background:var(--soft);font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:7px 9px;border:1px solid var(--line);white-space:nowrap}
+.wt td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
+.wt td.ar{color:var(--mute);width:1%;padding:7px 2px;border-left:0;border-right:0}
+.wt td.tm{white-space:nowrap;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.wt td.nw{white-space:nowrap}
+.wt td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q{color:var(--mute);font-variant-numeric:tabular-nums;margin-left:3px}
+.nw{white-space:nowrap}
+.none{color:var(--mute)}
+.dot{width:13px;height:13px;border-radius:3px;display:inline-block;vertical-align:-1px;background:var(--mute);margin-right:5px}
+.dot.out{border-radius:50%}
+.k-item{background:var(--item)}.k-liq{background:var(--liq)}.k-steam{background:var(--steam)}.k-gas{background:var(--gas)}.k-pow{background:var(--pow)}.k-sig{background:var(--sig)}
+.pl{display:flex;flex-wrap:wrap;gap:4px 14px}
+.cols{columns:3 220px;column-gap:28px}
+.cols a{display:block;break-inside:avoid;padding:1px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:block;border:2px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--ink);background:var(--card)}
+.tile:hover{border-color:var(--tan);text-decoration:none}
+.tile b{display:block;font-size:17px}
+.tile span{display:block;color:var(--mute);font-size:14px}
+.stg{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--line);padding:9px 0}
+.stg b{font-weight:600}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
+.tree li{position:relative;padding:3px 0}
+.tree ul>li::before{content:"";position:absolute;left:-16px;top:19px;width:14px;border-top:2px solid var(--line)}
+.tn{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--card)}
+.tn.raw{border-color:var(--raw)}
+.tn.loop{border-style:dashed}
+.tn b{font-weight:600}
+.tn .via{font-size:13px;color:var(--mach)}
+.tn .via.leaf{color:var(--raw)}
+.tn .alt{font-size:13px;color:var(--mute)}
+.tg{width:26px;height:26px;border:1px solid var(--line);border-radius:5px;background:var(--soft);cursor:pointer;line-height:1;padding:0}
+.totals{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+.totals div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.totals span{color:var(--mute);font-variant-numeric:tabular-nums}
+details.more{margin:6px 0}
+details.more summary{cursor:pointer;color:var(--link)}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0 0 8px}
+.rhead h1{font-size:24px;margin:0}
+.rhead .legend{margin:0}
+.rwrap{position:relative;border:2px solid var(--bar2);border-radius:6px;background:var(--card);overflow:hidden}
+.rlab{position:absolute;left:0;top:0;bottom:0;z-index:3;background:var(--card);border-right:2px solid var(--bar2)}
+.rlab .rh0{position:absolute;left:0;right:0;top:0;background:var(--panel)}
+.rboard{position:absolute;top:0;right:0;bottom:0;overflow-x:auto;overflow-y:hidden}
+.rcanvas{position:relative}
+.rrow{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.rrow.alt{background:var(--soft)}
+.rrl{position:absolute;left:0;right:0;display:flex;align-items:center;padding:0 8px;font-weight:600;color:var(--mute);line-height:1.15;overflow:hidden;border-top:1px solid var(--line)}
+.rrl.alt{background:var(--soft)}
+.reh{position:absolute;top:0;display:flex;align-items:center;justify-content:center;background:var(--panel);color:#f3ead9;font-size:13px;font-weight:600;border-left:1px solid var(--bar2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.rvl{position:absolute;width:0;border-left:1px dashed var(--tan);opacity:.6}
+svg.rlines{position:absolute;left:0;top:0;pointer-events:none}
+.rlines path{fill:none;stroke-width:1.4}
+.rlines .lb path{stroke:light-dark(#b9a88f,#5b4c3b)}
+.rlines .hp{stroke:var(--pre);stroke-width:2.6}
+.rlines .hn{stroke:var(--post);stroke-width:2.6}
+.nd{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;border:1px solid var(--tan);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.12;overflow:hidden;z-index:1}
+.nd b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.nd:hover{border-color:var(--bar2);box-shadow:0 0 0 2px var(--light)}
+.nd.sel{background:var(--panel);color:#f3ead9;border-color:var(--bar2)}
+.nd.pre{border:2px solid var(--pre)}
+.nd.post{border:2px solid var(--post)}
+.nd.anc{border:2px dashed var(--pre)}
+.nd.dim{opacity:.38}
+.rpop{position:absolute;right:10px;bottom:10px;z-index:6;width:min(380px,calc(100% - 20px));max-height:calc(100% - 46px);overflow:auto;background:var(--card);border:2px solid var(--bar2);border-radius:6px;padding:10px 14px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px}
+.rpop:empty{display:none}
+.rpop h3{margin:0 24px 4px 0}
+.rpop .x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);padding:4px}
+.rpop .pl{margin:2px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:0 0 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.only{color:var(--acc);font-size:13px;margin-left:6px;white-space:nowrap}
+.empty{padding:40px 0;color:var(--mute)}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.side{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.side.open{display:block}.menu{display:block}.ib{float:none;width:100%;margin:0 0 16px}}
+@media(max-width:640px){.top{flex-wrap:wrap}.sbox{order:3;flex-basis:100%;max-width:none}.brand{font-size:17px}.wt{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#home">PRIMO WIKI</a><div class="sbox"><input type="search" id="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sr"><div class="sr" id="sr" role="listbox" hidden></div></div><div class="langs"><button class="menu" id="menu" aria-expanded="false"></button><select id="lang"></select></div></header>
+<div class="lay">
+<nav class="side" id="side"></nav>
+<main id="page"><p class="empty">…</p></main>
+</div>
+<script>
+{
+const LANGS=[["ko","한국어"],["en","English"],["ja","日本語"],["zh-Hant","繁體中文"],["de","Deutsch"],["fr","Français"],["es","Español"],["it","Italiano"],["pt-BR","Português (Brasil)"],["ru","Русский"]];
+const KO={search:"설비, 재료, 연구, 행성 검색",menu:"목차",loading:"불러오는 중…",loadfail:"자료를 불러오지 못했다.",lang:"언어",homesub:"PRIMO: Tech Era의 설비, 재료, 연구, 행성",machines:"설비",materials:"재료",eras:"시대",more:"더 보기",browse:"둘러보기",home:"대문",research:"연구 트리",planets:"행성과 자원",ref:"운송·전력 기준",refsub:"포트, 유체 파이프, 펌프, 전선",nresearch:"연구 {n}개",nbodies:"천체 {n}개",nmachines:"설비 {n}개",nkinds:"{n}가지",category:"분류",era:"시대",size:"크기",power:"동력",ports:"포트",builtat:"짓는 곳",researchnode:"연구",fromstart:"처음부터 있음",foundon:"나오는 곳",kind:"종류",gravity:"중력",temp:"온도",atm:"대기",gear:"필요 장비",stage:"스테이지",operation:"운전",recipes:"레시피",builthere:"여기서 짓는 설비",buildmat:"재료",builtatx:"{x}에서 짓는다.",samecat:"같은 분류",howtomake:"만드는 법",rawgathered:"채취하는 원료",tree:"공정 트리",totals:"원료 합계",usedin:"쓰이는 곳",kitused:"이 키트를 쓰는 연구",none:"없음",th_machine:"설비",th_in:"입력",th_out:"출력",th_time:"시간",th_era:"시대",th_note:"메모",th_mat:"재료",th_does:"하는 일",th_kit:"키트",th_madeat:"만드는 곳",th_from:"출발",th_to:"도착",th_res:"자원",th_means:"수단",th_gives:"얻는 것",th_use:"쓰는 곳",th_material:"재질",th_mls:"ml/초",th_max:"최고",th_carries:"더 나르는 것",th_pump:"펌프",th_usage:"쓰임",th_wire:"전선",th_cap:"용량",th_span:"한 구간",th_station:"설비",loop:"위에서 반복",raw:"원료",alts:"다른 방법 {n}개",expand:"펼치기",sec:"{n}초",count:"{n}개",sel:"선택",pre:"선행 연구",post:"다음 연구",cost:"비용",freecost:"없음 (처음부터 앎)",unlocks:"여는 설비",kits:"연구 키트",stations:"연구하는 곳",planetsub:"평행우주 태양계에서 밟을 수 있는 천체",routes:"행성 사이 운반",unique:"고유 자원",ores:"광석",resources:"자원",firstmade:"이 시대에 처음 만드는 재료",noresult:"찾는 항목이 없다.",t_machine:"설비",t_research:"연구",t_body:"천체",t_cat:"설비 분류",t_era:"시대",port_solid:"고체: 컨베이어",port_liquid:"액체: 유체 파이프",port_steam:"증기: 유체 파이프",port_gas:"기체: 유체 파이프",port_power:"전기: 접점 + 전선",port_signal:"신호: 신호선",input:"입력",output:"출력",pipenote:"위 등급은 아래 등급이 나르는 것을 모두 나른다. 한 줄에는 유체 한 가지만 흐른다.",pipes:"유체 파이프 재질",pumps:"펌프",wires:"전선",pipe_wood:"차가운 액체",pipe_copper:"기체, 증기",pipe_steel:"고압 증기",pipe_stainless:"산, 녹은 구리·청동",pipe_titanium:"극저온 액체, 녹은 철·강철",pipe_tungsten:"모든 쇳물, 원자로 증기",pump_hand:"증기 이전 보일러 물",pump_steam:"보일러 보충수",pump_em:"쇳물 자동화",pump_electric:"대형 보일러, 소금물",pump_cryo:"로켓 연료",pump_intake:"발전소 냉각수",nolimit:"제한 없음",blocks:"{n}칸",research_word:"연구",mat_wood:"나무",mat_copper:"구리",mat_bronze:"청동",mat_steel:"강철",mat_stainless:"스테인리스",mat_titanium:"티타늄",mat_tungsten:"텅스텐강"};
+const KO_ERA=["불시착","석기","청동기","철기","증기 기관","전기화","석유화학·전자","원자력","우주 개척","핵융합","항성 공학","워프 항법"];
+const KO_STAGE=[["1 불시착","청동 도구와 가마",[0,1,2]],["2 제철","강철과 기초 설비 작업대",[3]],["3 산업화","증기 터빈 발전, 포드 통신 복구",[4,5]],["4 첨단 산업","원자로 가동, 4단계 회로",[6,7]],["5 우주 개척","궤도의 방주 잔해 도달",[8]],["6 항성 공학","인공 항성 점화",[9,10]],["7 출항","전원 탑승 후 워프",[11]]];
+const KO_CATS=[["제작대","작업대 단계와 큰 설비 건설"],["동력","증기를 만들고 전기를 일으킨다"],["전력망","전선, 접점, 전지"],["운송","컨베이어와 유체 파이프"],["저장","상자와 탱크"],["채굴·추출","광석, 원유, 가스, 물"],["농업·임업","작물과 나무 재배, 벌목"],["광석 처리","부수고 씻고 고른다"],["제련","녹이고 굽고 합금한다"],["가공","판, 선, 관, 볼트, 조립"],["화학","기체, 산, 플라스틱, 연료"],["전자","진공관에서 프로세서까지"],["원자력","농축, 연료봉, 원자로"],["탑승 장비","타고 다니고 입는 기계"],["우주 기지","발사장과 궤도 정거장"],["우주 이동","로켓, 화물 로켓, 우주 엘리베이터, 매스 드라이버"],["관측","워프 목적지 항성도"],["핵융합·항성 공학","토카막과 궤도의 인공 항성"],["워프","새 방주와 반물질"],["연구","연구대와 연구소"],["제어","레버, 센서, 신호선"],["생활","빛, 열, 환기"],["장비","들고 다니는 도구"],["이야기","포드와 방주 잔해"]];
+const KO_ICATS=["원료","광석","금속","중간재","부품","배관","연구"];
+const KO_PORT={ii:"고체 입력",io:"고체 출력",li:"액체 입력",lo:"액체 출력",si:"증기 입구",so:"증기 출구",gi:"기체 입력",go:"기체 출력",pi:"전기(받음)",po:"전기(보냄)",x:"신호"};
+const KO_PW={hand:"손",fuel:"연료",steam:"증기",elec:"전기",water:"물레방아",wind:"바람",nuke:"핵연료",star:"항성광",mls:"ml/초"};
+const PORTC={ii:["item",0],io:["item",1],li:["liq",0],lo:["liq",1],si:["steam",0],so:["steam",1],gi:["gas",0],go:["gas",1],pi:["pow",0],po:["pow",1],x:["sig",0]};
+const PIPES=[["fluid_pipe_wood","mat_wood",3,"600","80°C","pipe_wood"],["fluid_pipe_copper","mat_copper",4,"1,000","400°C","pipe_copper"],["fluid_pipe_bronze","mat_bronze",4,"2,000","600°C",""],["fluid_pipe_steel","mat_steel",4,"10,000","1,000°C","pipe_steel"],["fluid_pipe_stainless","mat_stainless",5,"50,000","1,200°C","pipe_stainless"],["fluid_pipe_titanium","mat_titanium",6,"100,000","1,700°C","pipe_titanium"],["fluid_pipe_tungsten_steel","mat_tungsten",7,"1,000,000","3,000°C","pipe_tungsten"]];
+const PUMPS=[["hand_pump","100","pump_hand"],["steam_pump","2,000","pump_steam"],["em_pump","2,000","pump_em"],["electric_pump","5,000","pump_electric"],["cryo_pump","50,000","pump_cryo"],["intake_pump","100,000","pump_intake"]];
+const WIRES=[["wire_copper","500 kW",16],["wire_copper_hv","5 MW",32],["cable_insulated","10 MW",0],["wire_aluminium","50 MW",48],["wire_hv","1 GW",64],["wire_sc","20 GW",16]];
+const SYSTEMS=[["mercury"],["venus"],["earth","moon"],["mars"],["ceres","metal_asteroid"],["jupiter","io","europa"],["saturn","titan"]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L="ko",TR=null,EN=null;
+const LOC=()=>L==="ko"?"ko-KR":L;
+const fmt=v=>Number(v).toLocaleString(LOC(),{maximumFractionDigits:2});
+const kw=v=>v>=1e9?fmt(v/1e9)+" TW":v>=1e6?fmt(v/1e6)+" GW":v>=1000?fmt(v/1000)+" MW":fmt(v)+" kW";
+const enc=id=>String(id).replace(/_/g,"-");
+const dec=s=>String(s).replace(/-/g,"_");
+const pick2=(f,ko)=>{if(L==="ko")return ko;const a=TR&&f(TR);if(a!=null&&a!=="")return a;const b=EN&&f(EN);return b!=null&&b!==""?b:ko};
+const U=(k,v)=>{let s=pick2(t=>t.ui&&t.ui[k],KO[k]??k);if(v)for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
+const tx=s=>s?pick2(t=>t.t&&t.t[s],s):s;
+const MC={},IT={},BY={},BUILD={},BUILT={},MAKE={},USE={},NODE={},N={},POST={},BODY={},BYNAME={};
+let MACH=[],ITEMS=[],NODES=[],PLANETS={bodies:[],routes:[]},RES={kits:[],stations:{}},CUR="",RECS=[];
+const nm=id=>pick2(t=>t.n&&t.n[id],MC[id]?MC[id].n:IT[id]?IT[id].n:id==="hand"?"손 제작":id);
+const handName=()=>pick2(t=>t.ui&&t.ui.hand,"손 제작");
+const mname=id=>id==="hand"?handName():nm(id);
+const iname=id=>nm(id);
+const desc=m=>pick2(t=>t.d&&t.d[m.id],m.d);
+const bname=b=>pick2(t=>t.body&&t.body[b.id],b.n);
+const ERA=e=>pick2(t=>t.era&&t.era[e],KO_ERA[e]);
+const STG=k=>pick2(t=>t.stage&&t.stage[k],KO_STAGE[k][0]);
+const STGD=k=>pick2(t=>t.staged&&t.staged[k],KO_STAGE[k][1]);
+const CATI=c=>KO_CATS.findIndex(x=>x[0]===c);
+const CAT=c=>{const k=CATI(c);return k<0?c:pick2(t=>t.cat&&t.cat[k],c)};
+const CATD=k=>pick2(t=>t.catd&&t.catd[k],KO_CATS[k][1]);
+const ICAT=c=>{const k=KO_ICATS.indexOf(c);return k<0?c:pick2(t=>t.icat&&t.icat[k],c)};
+const PORTN=k=>pick2(t=>t.port&&t.port[k],KO_PORT[k]);
+const PWN=k=>pick2(t=>t.pw&&t.pw[k],KO_PW[k]||"");
+const rname=n=>pick2(t=>t.res&&t.res[n.id],n.n);
+const href=id=>MC[id]?"#m-"+enc(id):"#i-"+enc(id);
+const mlink=id=>MC[id]?`<a href="#m-${enc(id)}">${esc(mname(id))}</a>`:esc(mname(id));
+const ilink=(id,q)=>`<a class="nw" href="${href(id)}">${esc(iname(id))}</a>${q?`<span class="q">${esc(fmt(q))}</span>`:""}`;
+const ilist=a=>a.length?a.map(x=>ilink(x[0],x[1])).join(", "):'<span class="none">—</span>';
+const elink=e=>e===null||e===undefined?"":`<a class="nw" href="#era-${e}">${e} ${esc(ERA(e))}</a>`;
+const clink=c=>{const k=CATI(c);return k<0?esc(c):`<a href="#cat-${k}">${esc(CAT(c))}</a>`};
+const tsec=t=>t?U("sec",{n:fmt(t)}):"";
+const dot=p=>{const t=PORTC[p[0]];return t?`<i class="dot k-${t[0]}${t[1]?" out":""}"></i>`:""};
+function power(m){
+const [k,use,gen]=m.pw||["none"];
+const steamOut=(m.pt||[]).some(p=>p[0]==="so")&&!(m.pt||[]).some(p=>p[0]==="po");
+const name=k==="none"?"":PWN(k);
+let s=name;
+if(use)s=k==="steam"?PWN("steam")+" "+fmt(use)+" "+PWN("mls"):k==="elec"?PWN("elec")+" "+kw(use):name;
+if(gen)s+=(s?" → ":"→ ")+(steamOut&&k==="fuel"?PWN("steam")+" "+fmt(gen)+" "+PWN("mls"):kw(gen));
+return s;
+}
+const ib=(title,rows)=>`<aside class="ib"><h3>${esc(title)}</h3><table>${rows.filter(r=>r[1]).map(r=>`<tr><th>${esc(r[0])}</th><td>${r[1]}</td></tr>`).join("")}</table></aside>`;
+const note=n=>n&&n!=="조립"?tx(n):"";
+function rtable(rs,showM){
+if(!rs.length)return `<p class="none">${esc(U("none"))}</p>`;
+return `<div class="scroll"><table class="wt"><thead><tr>${showM?`<th>${esc(U("th_machine"))}</th>`:""}<th>${esc(U("th_in"))}</th><th></th><th>${esc(U("th_out"))}</th><th>${esc(U("th_time"))}</th><th>${esc(U("th_era"))}</th><th>${esc(U("th_note"))}</th></tr></thead><tbody>`+rs.map(r=>`<tr>${showM?`<td class="nw">${mlink(r.m)}</td>`:""}<td>${ilist(r.i)}</td><td class="ar">→</td><td>${r.o.length?ilist(r.o):'<span class="none">—</span>'}</td><td class="tm">${esc(tsec(r.t))}</td><td class="tm">${r.e!=null?esc(ERA(r.e)):""}</td><td class="tm">${esc(note(r.n))}</td></tr>`).join("")+`</tbody></table></div>`;
+}
+const FSUF=["hot_ingot","double_plate","long_rod","small_gear","fine_wire","molten","ingot","dust","plate","rod","bolt","screw","ring","gear","spring","rotor","frame","wire","foil","pipe"];
+const FST={dust:0,molten:1,hot_ingot:2,ingot:3};
+function form(id){if(!IT[id]||IT[id].c!=="금속")return null;for(const f of FSUF)if(id.endsWith("_"+f))return [id.slice(0,-f.length-1),FST[f]??4];return null}
+function recycle(r,id){const t=form(id);if(!t)return 0;return r.i.some(x=>{const f=form(x[0]);return f&&f[0]===t[0]&&f[1]>t[1]})?1:0}
+const P={},BEST={};
+const pin=r=>r.i.length?Math.max(...r.i.map(x=>P[x[0]]??99)):0;
+function primary(recs){
+ITEMS.forEach(i=>{if(i.c==="원료")P[i.id]=i.e??99});
+const prim=new Set();recs.forEach(r=>{const id=r.o[0]&&r.o[0][0];if(id&&!recycle(r,id)&&!r.i.some(x=>x[0]===id))prim.add(id)});
+let ch=true,n=0;
+while(ch&&n++<60){ch=false;for(const r of recs){if(!r.o.length)continue;const e=Math.max(pin(r),MC[r.m]?MC[r.m].e:0);r.o.forEach((o,k)=>{const id=o[0];if(IT[id]?.c==="원료"||r.i.some(x=>x[0]===id))return;if(k===0?recycle(r,id):prim.has(id))return;if(e<(P[id]??99)){P[id]=e;ch=true}})}}
+}
+function rank(r,id){return [r.i.some(x=>x[0]===id)?1:0,recycle(r,id),r.o[0][0]!==id?1:0,pin(r),r.e??99,MC[r.m]?MC[r.m].e:0,r.i.length,r.n&&r.n!=="조립"?1:0,+r.id.slice(1)]}
+function pick(id){
+if(id in BEST)return BEST[id];
+if(IT[id]&&IT[id].c==="원료"){BEST[id]=null;return null}
+const rs=(MAKE[id]||[]).filter(r=>!r.i.some(x=>x[0]===id));
+if(!rs.length){BEST[id]=null;return null}
+rs.sort((a,b)=>{const x=rank(a,id),y=rank(b,id);for(let k=0;k<x.length;k++)if(x[k]!==y[k])return x[k]-y[k];return 0});
+return BEST[id]=rs[0];
+}
+const outQ=(r,id)=>{const o=r.o.find(x=>x[0]===id);return o&&o[1]?o[1]:1};
+function tnode(id,q,depth,path){
+const r=pick(id),loop=path.includes(id),leaf=!r||!r.i.length||loop,n=(MAKE[id]||[]).length;
+const via=loop?`<span class="via leaf">${esc(U("loop"))}</span>`:!r?`<span class="via leaf">${esc(U("raw"))}</span>`:!r.i.length?`<span class="via leaf">${esc(mname(r.m))}${note(r.n)?" · "+esc(note(r.n)):""}</span>`:`<span class="via">${esc(mname(r.m))}${r.t?" · "+esc(tsec(r.t)):""}${note(r.n)?" · "+esc(note(r.n)):""}</span>`;
+const head=`<span class="tn${leaf?" raw":""}${loop?" loop":""}">${leaf?"":`<button class="tg" data-t aria-expanded="${depth<2}" aria-label="${esc(U("expand"))}">${depth<2?"−":"+"}</button>`}<a href="${href(id)}"><b>${esc(iname(id))}</b></a><span class="q">${esc(fmt(q))}</span>${via}${n>1?`<span class="alt">${esc(U("alts",{n:n-1}))}</span>`:""}</span>`;
+let kids="";
+if(!leaf){const sc=q/outQ(r,id);kids=depth<2?`<ul>${r.i.map(x=>tnode(x[0],x[1]*sc,depth+1,[...path,id])).join("")}</ul>`:`<ul hidden data-lazy="${esc(JSON.stringify({id,q,path:[...path,id]}))}"></ul>`}
+return `<li>${head}${kids}</li>`;
+}
+function totals(id,q){
+const acc={};
+const walk=(x,v,path,d)=>{const r=pick(x);if(!r||!r.i.length||path.includes(x)||d>40){acc[x]=(acc[x]||0)+v;return}const sc=v/outQ(r,x);r.i.forEach(i=>walk(i[0],i[1]*sc,[...path,x],d+1))};
+walk(id,q,[],0);
+return Object.entries(acc).sort((a,b)=>b[1]-a[1]);
+}
+function treeBlock(id){
+const r=pick(id);
+if(!r||!r.i.length)return "";
+const q=outQ(r,id),tot=totals(id,q);
+return `<h2>${esc(U("tree"))}</h2><ul class="tree">${tnode(id,q,0,[])}</ul><h2>${esc(U("totals"))} <span class="q">${esc(iname(id))} ×${esc(fmt(q))}</span></h2><div class="totals">${tot.map(([k,v])=>`<div>${ilink(k)}<span>${esc(fmt(v))}</span></div>`).join("")}</div>`;
+}
+function side(){
+const cnt=c=>MACH.filter(m=>m.c===c).length,icnt=c=>ITEMS.filter(i=>i.c===c).length;
+$("#side").setAttribute("aria-label",U("menu"));
+$("#side").innerHTML=`<h4>${esc(U("browse"))}</h4><a href="#home">${esc(U("home"))}</a><a href="#research">${esc(U("research"))}</a><a href="#planets">${esc(U("planets"))}</a><a href="#ref">${esc(U("ref"))}</a><h4>${esc(U("machines"))}</h4>${KO_CATS.map((c,k)=>cnt(c[0])?`<a href="#cat-${k}">${esc(CAT(c[0]))}<span>${cnt(c[0])}</span></a>`:"").join("")}<h4>${esc(U("materials"))}</h4>${KO_ICATS.map((c,k)=>`<a href="#items-${k}">${esc(ICAT(c))}<span>${icnt(c)}</span></a>`).join("")}<h4>${esc(U("eras"))}</h4>${KO_ERA.map((e,k)=>`<a href="#era-${k}">${k} ${esc(ERA(k))}</a>`).join("")}`;
+}
+function markSide(h){document.querySelectorAll("#side a").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+h))}
+function home(){
+const cnt=c=>MACH.filter(m=>m.c===c).length;
+return ["PRIMO WIKI",`<h1>PRIMO WIKI</h1><p class="sub">${esc(U("homesub"))}</p><h2>${esc(U("machines"))}</h2><div class="tiles">${KO_CATS.map((c,k)=>cnt(c[0])?`<a class="tile" href="#cat-${k}"><b>${esc(CAT(c[0]))}</b><span>${esc(CATD(k))} · ${cnt(c[0])}</span></a>`:"").join("")}</div><h2>${esc(U("materials"))}</h2><div class="tiles">${KO_ICATS.map((c,k)=>`<a class="tile" href="#items-${k}"><b>${esc(ICAT(c))}</b><span>${ITEMS.filter(i=>i.c===c).length}</span></a>`).join("")}</div><h2>${esc(U("eras"))}</h2>${KO_STAGE.map((s,k)=>`<div class="stg"><b>${esc(STG(k))}</b><div class="pl">${s[2].map(e=>elink(e)).join("")}<span class="none">${esc(STGD(k))}</span></div></div>`).join("")}<h2>${esc(U("more"))}</h2><div class="tiles"><a class="tile" href="#research"><b>${esc(U("research"))}</b><span>${esc(U("nresearch",{n:NODES.length}))}</span></a><a class="tile" href="#planets"><b>${esc(U("planets"))}</b><span>${esc(U("nbodies",{n:PLANETS.bodies.length}))}</span></a><a class="tile" href="#ref"><b>${esc(U("ref"))}</b><span>${esc(U("refsub"))}</span></a></div>`];
+}
+function machine(id){
+const m=MC[id];
+if(!m)return null;
+const b=BUILD[id],node=NODE[id];
+const ports=(m.pt||[]).map(p=>PORTC[p[0]]?`<div>${dot(p)}${esc(PORTN(p[0]))}: ${esc(tx(p[1]))}</div>`:"").join("");
+let h=ib(mname(id),[[U("category"),clink(m.c)],[U("era"),elink(m.e)],[U("size"),esc(tx(m.sz))],[U("power"),esc(power(m))],[U("ports"),ports],[U("builtat"),b?mlink(b.m)+(b.o[0][1]>1?`<span class="q">×${b.o[0][1]}</span>`:""):`<span class="none">${esc(U("fromstart"))}</span>`],[U("researchnode"),node?`<a href="#r-${enc(node.id)}">${esc(rname(node))}</a>`:""]]);
+h+=`<h1>${esc(mname(id))}</h1><p class="sub">${esc(CAT(m.c))} · ${esc(ERA(m.e))}</p><p>${esc(desc(m))}</p>`;
+if(m.r&&m.r.length)h+=`<h2>${esc(U("operation"))}</h2><ul>${m.r.map(x=>`<li>${esc(tx(x))}</li>`).join("")}</ul>`;
+if(id==="fluid_pipe")h+=pipeTable();
+const rs=BY[id]||[];
+if(rs.length)h+=`<h2>${esc(U("recipes"))} <span class="q">${rs.length}</span></h2>${rtable(rs,false)}`;
+const bt=BUILT[id]||[];
+if(bt.length)h+=`<h2>${esc(U("builthere"))} <span class="q">${bt.length}</span></h2><div class="scroll"><table class="wt"><thead><tr><th>${esc(U("th_machine"))}</th><th>${esc(U("th_mat"))}</th></tr></thead><tbody>${bt.map(r=>`<tr><td class="nw">${mlink(r.o[0][0])}${r.o[0][1]>1?`<span class="q">×${r.o[0][1]}</span>`:""}</td><td>${ilist(r.i)}</td></tr>`).join("")}</tbody></table></div>`;
+if(b)h+=`<h2>${esc(U("buildmat"))}</h2><p>${U("builtatx",{x:mlink(b.m)})}</p><p>${ilist(b.i)}</p>`+treeBlock(id);
+const sib=MACH.filter(x=>x.c===m.c&&x.id!==id);
+if(sib.length)h+=`<h2>${esc(U("samecat"))}</h2><div class="cols">${sib.map(x=>`<a href="#m-${enc(x.id)}">${esc(mname(x.id))} <span class="q">${esc(ERA(x.e))}</span></a>`).join("")}</div>`;
+return [mname(id),h+'<div class="clear"></div>'];
+}
+function item(id){
+if(MC[id])return machine(id);
+const it=IT[id];
+if(!it)return null;
+const mk=(MAKE[id]||[]).slice().sort((a,b)=>(a.e??99)-(b.e??99));
+const us=(USE[id]||[]).slice().sort((a,b)=>(a.e??99)-(b.e??99));
+const body=it.w&&BODY[it.w];
+const kitNodes=it.c==="연구"?NODES.filter(n=>n.cost.some(c=>c[0]===id)):[];
+const k=KO_ICATS.indexOf(it.c);
+let h=ib(iname(id),[[U("category"),k<0?esc(it.c):`<a href="#items-${k}">${esc(ICAT(it.c))}</a>`],[U("era"),elink(it.e)],[U("foundon"),body?`<a href="#p-${enc(body.id)}">${esc(bname(body))}</a>`:""]]);
+h+=`<h1>${esc(iname(id))}</h1><p class="sub">${esc(ICAT(it.c))}${it.e!=null?" · "+esc(ERA(it.e)):""}</p>`;
+h+=`<h2>${esc(U("howtomake"))} <span class="q">${mk.length}</span></h2>${mk.length?rtable(mk,true):`<p class="none">${esc(U("rawgathered"))}</p>`}`;
+h+=treeBlock(id);
+h+=`<h2>${esc(U("usedin"))} <span class="q">${us.length}</span></h2>${rtable(us,true)}`;
+if(kitNodes.length)h+=`<h2>${esc(U("kitused"))} <span class="q">${kitNodes.length}</span></h2><div class="cols">${kitNodes.map(n=>`<a href="#r-${enc(n.id)}">${esc(rname(n))} <span class="q">${esc(ERA(n.e))}</span></a>`).join("")}</div>`;
+return [iname(id),h+'<div class="clear"></div>'];
+}
+function catPage(k){
+const c=KO_CATS[k];
+if(!c)return null;
+const l=MACH.filter(m=>m.c===c[0]).sort((a,b)=>a.e-b.e);
+return [CAT(c[0]),`<h1>${esc(CAT(c[0]))}</h1><p class="sub">${esc(CATD(k))} · ${esc(U("nmachines",{n:l.length}))}</p><div class="scroll"><table class="wt"><thead><tr><th>${esc(U("th_machine"))}</th><th>${esc(U("th_era"))}</th><th>${esc(U("size"))}</th><th>${esc(U("power"))}</th><th>${esc(U("th_does"))}</th></tr></thead><tbody>${l.map(m=>`<tr><td class="nw"><a href="#m-${enc(m.id)}">${esc(mname(m.id))}</a></td><td class="nw">${elink(m.e)}</td><td>${esc(tx(m.sz))}</td><td class="nw">${esc(power(m))}</td><td>${esc(desc(m))}</td></tr>`).join("")}</tbody></table></div>`];
+}
+function itemCat(k){
+const c=KO_ICATS[k];
+if(c===undefined)return null;
+const l=ITEMS.filter(i=>i.c===c);
+let h=`<h1>${esc(ICAT(c))}</h1><p class="sub">${esc(U("nkinds",{n:l.length}))}</p>`;
+for(let e=0;e<KO_ERA.length;e++){const g=l.filter(i=>i.e===e).map(i=>[i.id,iname(i.id)]).sort((a,b)=>a[1].localeCompare(b[1],LOC()));if(g.length)h+=`<h2>${elink(e)} <span class="q">${g.length}</span></h2><div class="cols">${g.map(([id,n])=>`<a href="#i-${enc(id)}">${esc(n)}</a>`).join("")}</div>`}
+return [ICAT(c),h];
+}
+function era(e){
+if(!(e>=0&&e<KO_ERA.length))return null;
+const sk=KO_STAGE.findIndex(s=>s[2].includes(e));
+const ms=MACH.filter(m=>m.e===e),ns=NODES.filter(n=>n.e===e),its=ITEMS.filter(i=>i.e===e);
+let h=`<h1>${e} ${esc(ERA(e))}</h1><p class="sub">${esc(STG(sk))} · ${esc(STGD(sk))}</p><p class="pl">${e>0?`<a href="#era-${e-1}">← ${esc(ERA(e-1))}</a>`:""}${e<KO_ERA.length-1?`<a href="#era-${e+1}">${esc(ERA(e+1))} →</a>`:""}</p>`;
+h+=`<h2>${esc(U("machines"))} <span class="q">${ms.length}</span></h2>`+KO_CATS.map(c=>{const g=ms.filter(m=>m.c===c[0]);return g.length?`<h3>${clink(c[0])}</h3><div class="pl">${g.map(m=>`<a href="#m-${enc(m.id)}">${esc(mname(m.id))}</a>`).join("")}</div>`:""}).join("");
+if(ns.length)h+=`<h2>${esc(U("research"))} <span class="q">${ns.length}</span></h2><div class="pl">${ns.map(n=>`<a href="#r-${enc(n.id)}">${esc(rname(n))}</a>`).join("")}</div>`;
+if(its.length)h+=`<h2>${esc(U("firstmade"))} <span class="q">${its.length}</span></h2>`+KO_ICATS.map(c=>{const g=its.filter(i=>i.c===c);return g.length?`<details class="more"><summary>${esc(ICAT(c))} ${g.length}</summary><div class="cols">${g.map(i=>`<a href="#i-${enc(i.id)}">${esc(iname(i.id))}</a>`).join("")}</div></details>`:""}).join("");
+return [ERA(e),h];
+}
+function pipeTable(){
+return `<h2>${esc(U("pipes"))}</h2><p>${esc(U("pipenote"))}</p><div class="scroll"><table class="wt"><thead><tr><th>${esc(U("th_material"))}</th><th>${esc(U("th_era"))}</th><th>${esc(U("th_mls"))}</th><th>${esc(U("th_max"))}</th><th>${esc(U("th_carries"))}</th></tr></thead><tbody>${PIPES.map(p=>`<tr><td class="nw">${IT[p[0]]?ilink(p[0]):esc(U(p[1]))}</td><td class="nw">${elink(p[2])}</td><td class="num">${esc(p[3])}</td><td class="num">${esc(p[4])}</td><td>${p[5]?esc(U(p[5])):""}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function ref(){
+const legend=[["ii","port_solid"],["li","port_liquid"],["si","port_steam"],["gi","port_gas"],["pi","port_power"],["x","port_signal"]];
+return [U("ref"),`<h1>${esc(U("ref"))}</h1><p class="sub">${esc(U("refsub"))}</p><h2>${esc(U("ports"))}</h2><div class="pl">${legend.map(([k,v])=>`<span>${dot([k])}${esc(U(v))}</span>`).join("")}<span>${dot(["ii"])}${esc(U("input"))} ${dot(["io"])}${esc(U("output"))}</span></div>${pipeTable()}<h2>${esc(U("pumps"))}</h2><table class="wt"><thead><tr><th>${esc(U("th_pump"))}</th><th>${esc(U("th_mls"))}</th><th>${esc(U("th_usage"))}</th></tr></thead><tbody>${PUMPS.map(p=>`<tr><td class="nw">${mlink(p[0])}</td><td class="num">${esc(p[1])}</td><td>${esc(U(p[2]))}</td></tr>`).join("")}</tbody></table><h2>${esc(U("wires"))}</h2><table class="wt"><thead><tr><th>${esc(U("th_wire"))}</th><th>${esc(U("th_cap"))}</th><th>${esc(U("th_span"))}</th></tr></thead><tbody>${WIRES.map(p=>`<tr><td class="nw">${mlink(p[0])}</td><td class="num">${esc(p[1])}</td><td class="num">${esc(p[2]?U("blocks",{n:p[2]}):U("nolimit"))}</td></tr>`).join("")}</tbody></table>`];
+}
+function resLink(name){const id=BYNAME[name];return id?`<a href="${href(id)}">${esc(iname(id))}</a>`:esc(tx(name))}
+function planets(){
+let h=`<h1>${esc(U("planets"))}</h1><p class="sub">${esc(U("planetsub"))}</p>`;
+h+=SYSTEMS.map(s=>{const bs=s.map(id=>BODY[id]).filter(Boolean);return `<h2>${esc(bname(bs[0]))}</h2><div class="tiles">${bs.map(b=>`<a class="tile" href="#p-${enc(b.id)}"><b>${esc(bname(b))}</b><span>${esc(tx(b.kind))} · ${esc(tx(b.g))} · ${esc(U("resources"))} ${b.res.length}</span></a>`).join("")}</div>`}).join("");
+h+=`<h2>${esc(U("routes"))}</h2><div class="scroll"><table class="wt"><thead><tr><th>${esc(U("th_from"))}</th><th>${esc(U("th_to"))}</th><th>${esc(U("th_res"))}</th><th>${esc(U("th_means"))}</th></tr></thead><tbody>${PLANETS.routes.map(r=>`<tr>${r.map(x=>`<td>${esc(tx(x))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+return [U("planets"),h];
+}
+function body(id){
+const b=BODY[id];
+if(!b)return null;
+const ores=ITEMS.filter(i=>i.w===id);
+let h=ib(bname(b),[[U("kind"),esc(tx(b.kind))],[U("gravity"),esc(tx(b.g))],[U("temp"),esc(tx(b.temp))],[U("atm"),esc(tx(b.atm))],[U("gear"),esc(tx(b.gear))],[U("stage"),esc(tx(b.stage))]]);
+h+=`<h1>${esc(bname(b))}</h1><p class="sub">${esc(tx(b.kind))}</p><h2>${esc(U("resources"))}</h2>${b.res.length?`<div class="scroll"><table class="wt"><thead><tr><th>${esc(U("th_res"))}</th><th>${esc(U("th_gives"))}</th><th>${esc(U("th_use"))}</th></tr></thead><tbody>${b.res.map(x=>`<tr><td>${resLink(x.n)}${x.only?`<span class="only">${esc(U("unique"))}</span>`:""}</td><td>${esc(tx(x.gives))}</td><td>${esc(tx(x.use))}</td></tr>`).join("")}</tbody></table></div>`:`<p class="none">${esc(U("none"))}</p>`}`;
+if(ores.length)h+=`<h2>${esc(U("ores"))} <span class="q">${ores.length}</span></h2><div class="cols">${ores.map(i=>`<a href="#i-${enc(i.id)}">${esc(iname(i.id))}</a>`).join("")}</div>`;
+return [bname(b),h+'<div class="clear"></div>'];
+}
+let SEL=null,RL=null,RD=null;
+function anc(id,seen=new Set()){(N[id]?.pre||[]).forEach(p=>{if(!seen.has(p)){seen.add(p);anc(p,seen)}});return seen}
+function desc2(id,seen=new Set()){(POST[id]||[]).forEach(p=>{if(!seen.has(p)){seen.add(p);desc2(p,seen)}});return seen}
+function research(){
+return [U("research"),`<div class="rhead"><h1>${esc(U("research"))}</h1><span class="q">${esc(U("nresearch",{n:NODES.length}))}</span><div class="legend"><span><i style="background:var(--panel)"></i>${esc(U("sel"))}</span><span><i style="border:2px solid var(--pre)"></i>${esc(U("pre"))}</span><span><i style="border:2px solid var(--post)"></i>${esc(U("post"))}</span></div><a href="#kits">${esc(U("kits"))} · ${esc(U("stations"))}</a></div><div class="rwrap" id="rwrap"><div class="rlab" id="rlab"></div><div class="rboard" id="rboard"><div class="rcanvas" id="rcanvas"></div></div><div class="rpop" id="rpanel"></div></div>`];
+}
+function kitsPage(){
+return [U("kits"),`<h1>${esc(U("kits"))}</h1><p class="pl"><a href="#research">← ${esc(U("research"))}</a></p><div class="scroll"><table class="wt"><thead><tr><th>${esc(U("th_kit"))}</th><th>${esc(U("th_era"))}</th><th>${esc(U("th_madeat"))}</th><th>${esc(U("th_mat"))}</th></tr></thead><tbody>${RES.kits.map(k=>{const r=(MAKE[k.id]||[])[0];return `<tr><td class="nw">${ilink(k.id)}</td><td class="nw">${elink(k.e)}</td><td class="nw">${r?mlink(r.m):""}</td><td>${r?ilist(r.i):""}</td></tr>`}).join("")}</tbody></table></div><h2>${esc(U("stations"))}</h2><table class="wt"><thead><tr><th>${esc(U("th_era"))}</th><th>${esc(U("th_station"))}</th></tr></thead><tbody>${Object.keys(RES.stations).map(Number).sort((a,b)=>a-b).map(e=>`<tr><td class="nw">${elink(e)}</td><td>${RES.stations[e]?mlink(RES.stations[e]):""}</td></tr>`).join("")}</tbody></table>`];
+}
+function rdepth(){
+if(RD)return RD;
+const D={};
+const f=id=>{if(id in D)return D[id];D[id]=0;const n=N[id];let d=0;n.pre.forEach(p=>{if(N[p]&&N[p].e===n.e)d=Math.max(d,f(p)+1)});return D[id]=d};
+NODES.forEach(n=>f(n.id));
+return RD=D;
+}
+let RS=null;
+function rslots(){
+if(RS)return RS;
+const D=rdepth(),idx={};NODES.forEach((n,i)=>{idx[n.id]=i});
+const order=NODES.slice().sort((a,b)=>a.e-b.e||D[a.id]-D[b.id]||idx[a.id]-idx[b.id]);
+const slot={},next={},span={};
+order.forEach(n=>{const k=n.c+"|"+n.e;let v=next[k]||0;n.pre.forEach(p=>{if(N[p]&&N[p].e===n.e&&p in slot)v=Math.max(v,slot[p]+1)});slot[n.id]=v;next[k]=v+1;span[n.e]=Math.max(span[n.e]||1,v+1)});
+return RS={slot,span};
+}
+function rlayout(){
+const wrap=$("#rwrap"),board=$("#rboard"),cv=$("#rcanvas"),lab=$("#rlab");if(!wrap||!board||!cv||!lab)return;
+const small=window.innerWidth<900;
+const top=wrap.getBoundingClientRect().top+window.scrollY;
+wrap.style.height=(small?660:Math.max(360,window.innerHeight-top-12))+"px";
+const labelW=Math.round(Math.min(150,Math.max(84,wrap.clientWidth*0.08)));
+lab.style.width=labelW+"px";board.style.left=labelW+"px";
+const {slot,span}=rslots();
+const eras=[...new Set(NODES.map(n=>n.e))].sort((a,b)=>a-b);
+const cats=KO_CATS.map(c=>c[0]).filter(c=>NODES.some(n=>n.c===c));
+const slots=eras.reduce((a,e)=>a+span[e],0);
+const slotW=Math.max(small?120:150,board.clientWidth/slots);
+const W=Math.round(slotW*slots);
+cv.style.width=W+"px";
+const H=board.clientHeight;
+cv.style.height=H+"px";
+const headH=26,rowH=(H-headH)/cats.length;
+const bw=slotW*0.86,bh=Math.min(rowH*0.84,52);
+const fs=Math.max(9,Math.min(13,bh*0.33,bw/5.2));
+const eraX={};let x=0;eras.forEach(e=>{eraX[e]=x;x+=span[e]*slotW});
+let bg="",lb=`<div class="rh0" style="height:${headH}px"></div>`;
+const lfs=Math.max(10,Math.min(13,rowH*0.36)).toFixed(1);
+cats.forEach((c,i)=>{const y=headH+i*rowH;bg+=`<div class="rrow${i%2?" alt":""}" style="top:${y}px;height:${rowH}px"></div>`;lb+=`<div class="rrl${i%2?" alt":""}" style="top:${y}px;height:${rowH}px;font-size:${lfs}px">${esc(CAT(c))}</div>`});
+eras.forEach((e,i)=>{bg+=`<div class="reh" style="left:${eraX[e]}px;width:${span[e]*slotW}px;height:${headH}px" title="${esc(ERA(e))}">${esc(ERA(e))}</div>`;if(i)bg+=`<div class="rvl" style="left:${eraX[e]}px;top:${headH}px;height:${H-headH}px"></div>`});
+const P={};let nodes="";
+NODES.forEach(n=>{const r=cats.indexOf(n.c);const nx=eraX[n.e]+slot[n.id]*slotW+(slotW-bw)/2,ny=headH+r*rowH+(rowH-bh)/2;P[n.id]={x:nx,y:ny,w:bw,h:bh};nodes+=`<button class="nd" id="nd-${esc(n.id)}" data-id="${esc(n.id)}" title="${esc([rname(n),...n.u.slice(1).map(mname)].join(" · "))}" style="left:${nx.toFixed(1)}px;top:${ny.toFixed(1)}px;width:${bw.toFixed(1)}px;height:${bh.toFixed(1)}px;font-size:${fs.toFixed(1)}px"><b>${esc(rname(n))}</b></button>`});
+lab.innerHTML=lb;
+cv.innerHTML=bg+`<svg class="rlines" id="lines" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg>`+nodes;
+if(!board.dataset.wheel){board.dataset.wheel="1";board.addEventListener("wheel",e=>{if(board.scrollWidth>board.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){board.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}
+RL=P;rmarks();rlines();
+}
+function rlines(){
+const svg=$("#lines");if(!svg||!RL)return;
+const a=SEL?anc(SEL):new Set();if(SEL)a.add(SEL);
+const next=new Set(SEL?POST[SEL]||[]:[]);
+let base="",hi="";
+const f=v=>v.toFixed(1);
+NODES.forEach(n=>n.pre.forEach(p=>{const A=RL[p],B=RL[n.id];if(!A||!B)return;const x1=A.x+A.w,y1=A.y+A.h/2,x2=B.x,y2=B.y+B.h/2,mx=(x1+x2)/2;const d=`M${f(x1)} ${f(y1)} C${f(mx)} ${f(y1)},${f(mx)} ${f(y2)},${f(x2)} ${f(y2)}`;
+if(SEL&&a.has(n.id)&&a.has(p))hi+=`<path d="${d}" class="hp"/>`;else if(SEL&&p===SEL&&next.has(n.id))hi+=`<path d="${d}" class="hn"/>`;else base+=`<path d="${d}"/>`}));
+svg.innerHTML=`<g class="lb">${base}</g><g>${hi}</g>`;
+}
+function rpanel(){
+const el=$("#rpanel");if(!el)return;
+if(!SEL){el.innerHTML="";return}
+const n=N[SEL];
+const nl=a=>a.length?`<div class="pl">${a.map(p=>`<a href="#r-${enc(p)}">${esc(rname(N[p]))} <span class="q">${esc(ERA(N[p].e))}</span></a>`).join("")}</div>`:`<p class="none">${esc(U("none"))}</p>`;
+el.innerHTML=`<button class="x" data-close aria-label="${esc(U("none"))}">×</button><h3>${esc(rname(n))}</h3><div class="q" style="margin:0 0 6px">${esc(CAT(n.c))} · ${esc(ERA(n.e))}</div><div>${esc(U("cost"))}: ${n.cost.length?ilist(n.cost):`<span class="none">${esc(U("freecost"))}</span>`}${n.st?` · ${mlink(n.st)}`:""}${n.t?` · ${esc(tsec(n.t))}`:""}</div><div>${esc(U("unlocks"))}</div><div class="pl">${n.u.map(u=>mlink(u)).join("")}</div><div>${esc(U("pre"))}</div>${nl(n.pre)}<div>${esc(U("post"))}</div>${nl(POST[n.id]||[])}`;
+}
+function rmarks(){
+const a=SEL?anc(SEL):new Set(),d=SEL?desc2(SEL):new Set(),direct=new Set(SEL?N[SEL].pre:[]),next=new Set(SEL?POST[SEL]||[]:[]);
+document.querySelectorAll(".nd").forEach(b=>{const id=b.dataset.id;b.className="nd"+(id===SEL?" sel":direct.has(id)?" pre":next.has(id)?" post":a.has(id)?" anc":"")+(SEL&&id!==SEL&&!a.has(id)&&!d.has(id)?" dim":"")});
+}
+function rselect(id,reveal){
+SEL=id&&N[id]?id:null;rpanel();rmarks();rlines();
+const board=$("#rboard");if(SEL&&reveal&&board&&RL&&RL[SEL]){const q=RL[SEL];if(q.x<board.scrollLeft||q.x+q.w>board.scrollLeft+board.clientWidth)board.scrollLeft=Math.max(0,q.x-board.clientWidth/2+q.w/2)}
+}
+function route(h,force){
+h=h||"home";
+let out=null,sel=null;
+const [k,...rest]=h.split("-"),v=rest.join("-");
+const isR=h==="research"||k==="r";
+if(h==="home")out=home();
+else if(k==="m")out=machine(dec(v));
+else if(k==="i")out=item(dec(v));
+else if(k==="cat")out=catPage(+v);
+else if(k==="items")out=itemCat(+v);
+else if(k==="era")out=era(+v);
+else if(isR){if(!force&&CUR==="research"&&$("#rcanvas")){rselect(k==="r"?dec(v):null,true);return}out=research();sel=k==="r"?dec(v):null}
+else if(h==="kits")out=kitsPage();
+else if(h==="planets")out=planets();
+else if(k==="p")out=body(dec(v));
+else if(h==="ref")out=ref();
+if(!out){out=home();h="home"}
+CUR=isR?"research":h;
+document.title=out[0]==="PRIMO WIKI"?"PRIMO WIKI":out[0]+" - PRIMO WIKI";
+$("#page").innerHTML=out[1];
+$("main").classList.toggle("wide",isR);
+markSide(isR||h==="kits"?"research":h);
+if(!force)window.scrollTo(0,0);
+if(isR){rlayout();rselect(sel,true)}
+}
+function go(h){
+route(h);
+try{if(decodeURIComponent(location.hash.slice(1))!==h)history.pushState(null,"","#"+h)}catch(e){}
+$("#side").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+}
+document.addEventListener("click",e=>{
+const a=e.target.closest('a[href^="#"]');
+if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();closeSearch();go(decodeURIComponent(a.getAttribute("href").slice(1)));return}
+const t=e.target.closest("[data-t]");
+if(t){const ul=t.closest("li").querySelector(":scope>ul");if(!ul)return;if(ul.dataset.lazy){const d=JSON.parse(ul.dataset.lazy);const r=pick(d.id);const sc=d.q/outQ(r,d.id);ul.innerHTML=r.i.map(x=>tnode(x[0],x[1]*sc,0,d.path)).join("");delete ul.dataset.lazy}const open=ul.hidden;ul.hidden=!open;t.setAttribute("aria-expanded",String(open));t.textContent=open?"−":"+";return}
+if(e.target.closest("[data-close]")){rselect(null);try{history.replaceState(null,"","#research")}catch(err){}return}
+const nd=e.target.closest(".nd");
+if(nd){const id=SEL===nd.dataset.id?null:nd.dataset.id;rselect(id);try{history.replaceState(null,"","#"+(id?"r-"+enc(id):"research"))}catch(err){}}
+});
+window.addEventListener("popstate",()=>route(decodeURIComponent(location.hash.slice(1))));
+window.addEventListener("resize",()=>{if(CUR==="research")rlayout()});
+$("#menu").addEventListener("click",()=>{const o=$("#side").classList.toggle("open");$("#menu").setAttribute("aria-expanded",String(o))});
+let HAY=[],hit=0;
+function closeSearch(){$("#sr").hidden=true;$("#q").setAttribute("aria-expanded","false")}
+function buildHay(){
+const both=(a,b)=>(a===b?a:a+" "+b).toLowerCase();
+HAY=[...MACH.map(m=>({k:both(mname(m.id),m.n),n:mname(m.id),t:U("t_machine")+" · "+CAT(m.c),h:"m-"+enc(m.id)})),...ITEMS.map(i=>({k:both(iname(i.id),i.n),n:iname(i.id),t:ICAT(i.c),h:"i-"+enc(i.id)})),...NODES.map(n=>({k:both(rname(n),n.n)+" "+U("research_word").toLowerCase(),n:rname(n)+" ("+U("research_word")+")",t:U("t_research")+" · "+ERA(n.e),h:"r-"+enc(n.id)})),...PLANETS.bodies.map(b=>({k:both(bname(b),b.n),n:bname(b),t:U("t_body"),h:"p-"+enc(b.id)})),...KO_CATS.map((c,k)=>({k:both(CAT(c[0]),c[0]),n:CAT(c[0]),t:U("t_cat"),h:"cat-"+k})),...KO_ERA.map((e,k)=>({k:both(ERA(k),e),n:ERA(k),t:U("t_era"),h:"era-"+k}))];
+}
+function search(){
+const q=$("#q").value.trim().toLowerCase();
+if(!q){closeSearch();return}
+const l=HAY.filter(x=>x.k.includes(q)).sort((a,b)=>(a.n.toLowerCase().startsWith(q)?0:1)-(b.n.toLowerCase().startsWith(q)?0:1)||a.n.length-b.n.length).slice(0,30);
+hit=0;
+$("#sr").innerHTML=l.length?l.map((x,i)=>`<a href="#${esc(x.h)}" role="option"${i===0?' class="on"':""}><span>${esc(x.n)}</span><small>${esc(x.t)}</small></a>`).join(""):`<p>${esc(U("noresult"))}</p>`;
+$("#sr").hidden=false;$("#q").setAttribute("aria-expanded","true");
+}
+$("#q").addEventListener("input",search);
+$("#q").addEventListener("keydown",e=>{const as=[...document.querySelectorAll("#sr a")];if(e.key==="Escape"){closeSearch();return}if(!as.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();as[hit]?.classList.remove("on");hit=(hit+(e.key==="ArrowDown"?1:-1)+as.length)%as.length;as[hit].classList.add("on");as[hit].scrollIntoView({block:"nearest"})}if(e.key==="Enter"){e.preventDefault();const h=decodeURIComponent(as[hit].getAttribute("href").slice(1));closeSearch();$("#q").value="";go(h)}});
+document.addEventListener("click",e=>{if(!e.target.closest(".sbox"))closeSearch()});
+const FILES={machines:"machines.json",items:"items.json",recipes:"recipes.json",research:"research.json",planets:"planets.json"};
+const getJSON=(k,f)=>typeof PLAN_BUNDLE!=="undefined"&&PLAN_BUNDLE[k]?Promise.resolve(PLAN_BUNDLE[k]):fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const loadLang=l=>l==="ko"?Promise.resolve(null):getJSON("i18n_"+l,"i18n/"+l+".json").catch(()=>null);
+function detectLang(){
+try{const s=localStorage.getItem("primo-wiki-lang");if(s&&LANGS.some(x=>x[0]===s))return s}catch(e){}
+for(const raw of navigator.languages||[navigator.language||"en"]){const l=String(raw).toLowerCase();if(l.startsWith("ko"))return "ko";if(l.startsWith("zh"))return "zh-Hant";if(l.startsWith("pt"))return "pt-BR";const b=l.slice(0,2);const m=LANGS.find(x=>x[0]===b);if(m)return m[0]}
+return "en";
+}
+function chrome(){
+document.documentElement.lang=L;
+$("#q").placeholder=U("search");$("#q").setAttribute("aria-label",U("search"));
+$("#menu").textContent=U("menu");
+$("#lang").setAttribute("aria-label",U("lang"));
+$("#lang").innerHTML=LANGS.map(x=>`<option value="${x[0]}"${x[0]===L?" selected":""}>${esc(x[1])}</option>`).join("");
+}
+async function setLang(l){
+L=l;
+try{localStorage.setItem("primo-wiki-lang",l)}catch(e){}
+[TR,EN]=await Promise.all([loadLang(l),l==="ko"||l==="en"?Promise.resolve(null):loadLang("en")]);
+if(l==="en")EN=null;
+chrome();side();buildHay();
+}
+$("#lang").addEventListener("change",async e=>{await setLang(e.target.value);route(CUR==="research"?(SEL?"r-"+enc(SEL):"research"):decodeURIComponent(location.hash.slice(1))||CUR,true)});
+const start=async([machines,items,recs,res,pl])=>{
+MACH=machines;machines.forEach(m=>{MC[m.id]=m});
+ITEMS=items.filter(i=>i.c!=="설비");items.forEach(i=>{IT[i.id]=i;if(!BYNAME[i.n])BYNAME[i.n]=i.id});
+RECS=recs;
+recs.forEach(r=>{
+r.o.forEach(x=>{(MAKE[x[0]]=MAKE[x[0]]||[]).push(r)});
+new Set(r.i.map(x=>x[0])).forEach(x=>{(USE[x]=USE[x]||[]).push(r)});
+if(r.n==="조립"&&r.o.length===1&&MC[r.o[0][0]]){BUILD[r.o[0][0]]=r;(BUILT[r.m]=BUILT[r.m]||[]).push(r);return}
+(BY[r.m]=BY[r.m]||[]).push(r);
+});
+const CO={"원료":0,"광석":1,"중간재":2,"부품":3,"배관":4,"금속":5};const rk=r=>r.i.length?(CO[IT[r.i[0][0]]?.c]??6):0;
+Object.values(BY).forEach(l=>l.sort((a,b)=>rk(a)-rk(b)||(a.e??99)-(b.e??99)));
+RES=res;NODES=res.nodes;NODES.forEach(n=>{N[n.id]=n;n.u.forEach(u=>{NODE[u]=n})});NODES.forEach(n=>n.pre.forEach(p=>{(POST[p]=POST[p]||[]).push(n.id)}));
+PLANETS=pl;pl.bodies.forEach(b=>{BODY[b.id]=b});
+primary(recs);
+await setLang(detectLang());
+route(decodeURIComponent(location.hash.slice(1)));
+};
+Promise.all(Object.entries(FILES).map(([k,f])=>getJSON(k,f))).then(start).catch(()=>{$("#page").innerHTML='<p class="empty">'+esc(U("loadfail"))+'</p>'});
+}
+</script>
+</body>
+</html>
