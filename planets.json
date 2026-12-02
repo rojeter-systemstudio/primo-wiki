@@ -32,6 +32,10 @@
      "use": "전극, 탄소 섬유",
      "only": false
     }
+   ],
+   "need": [
+    "heat_shield_dome",
+    "habitat_dome"
    ]
   },
   {
@@ -60,6 +64,9 @@
      "use": "부유 기지에서 채집, 황산 공장 대신",
      "only": false
     }
+   ],
+   "need": [
+    "aerostat_base"
    ]
   },
   {
@@ -232,7 +239,8 @@
      "use": "ORE_PLAN.md",
      "only": false
     }
-   ]
+   ],
+   "need": []
   },
   {
    "id": "moon",
@@ -278,6 +286,11 @@
      "use": "얼음 시추기, 전해조(로켓 연료)",
      "only": false
     }
+   ],
+   "need": [
+    "habitat_dome",
+    "regolith_printer",
+    "regolith_oxygen"
    ]
   },
   {
@@ -330,6 +343,11 @@
      "use": "얼음 시추기",
      "only": false
     }
+   ],
+   "need": [
+    "habitat_dome",
+    "regolith_printer",
+    "sabatier"
    ]
   },
   {
@@ -364,6 +382,10 @@
      "use": "얼음 시추기",
      "only": false
     }
+   ],
+   "need": [
+    "habitat_dome",
+    "ice_drill"
    ]
   },
   {
@@ -404,6 +426,10 @@
      "use": "제련",
      "only": true
     }
+   ],
+   "need": [
+    "asteroid_miner",
+    "habitat_dome"
    ]
   },
   {
@@ -417,7 +443,7 @@
    "temp": "−110°C(구름 꼭대기)",
    "atm": "수소·헬륨",
    "gear": "착륙 불가",
-   "stage": "6 항성 공학",
+   "stage": "5 우주 개척",
    "land": false,
    "res": [
     {
@@ -426,6 +452,9 @@
      "use": "가스 행성 대기 채집 기지 → 인공 항성 연료, 토카막 He-3",
      "only": true
     }
+   ],
+   "need": [
+    "gas_giant_harvester"
    ]
   },
   {
@@ -439,7 +468,7 @@
    "temp": "−130°C (화산 1,600°C)",
    "atm": "아주 얇은 이산화황",
    "gear": "우주복 + 방사선 차폐",
-   "stage": "6 항성 공학",
+   "stage": "5 우주 개척",
    "land": true,
    "res": [
     {
@@ -454,6 +483,10 @@
      "use": "황산 공장",
      "only": true
     }
+   ],
+   "need": [
+    "radiation_bunker",
+    "regolith_printer"
    ]
   },
   {
@@ -467,7 +500,7 @@
    "temp": "−160°C",
    "atm": "없음(진공)",
    "gear": "우주복 + 방사선 차폐",
-   "stage": "6 항성 공학",
+   "stage": "5 우주 개척",
    "land": true,
    "res": [
     {
@@ -482,6 +515,11 @@
      "use": "얼음 시추기, 전해조",
      "only": false
     }
+   ],
+   "need": [
+    "radiation_bunker",
+    "cryo_habitat",
+    "ice_drill"
    ]
   },
   {
@@ -495,7 +533,7 @@
    "temp": "−140°C(구름 꼭대기)",
    "atm": "수소·헬륨",
    "gear": "착륙 불가",
-   "stage": "6 항성 공학",
+   "stage": "5 우주 개척",
    "land": false,
    "res": [
     {
@@ -504,6 +542,9 @@
      "use": "가스 행성 대기 채집 기지",
      "only": true
     }
+   ],
+   "need": [
+    "gas_giant_harvester"
    ]
   },
   {
@@ -517,7 +558,7 @@
    "temp": "−179°C",
    "atm": "질소 1.5기압(숨은 못 쉼)",
    "gear": "보온복 + 산소 마스크 (여압 불필요)",
-   "stage": "6 항성 공학",
+   "stage": "5 우주 개척",
    "land": true,
    "res": [
     {
@@ -538,6 +579,9 @@
      "use": "얼음 시추기",
      "only": false
     }
+   ],
+   "need": [
+    "cryo_habitat"
    ]
   }
  ],
